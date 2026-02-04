@@ -1,0 +1,28 @@
+# GN build configuration for MCP Server
+
+# Define the server executable
+executable("server") {
+  sources = [
+    "src/main.cpp",
+  ]
+  
+  include_dirs = [
+    "//include",
+  ]
+  
+ libs = [ "ws2_32", "mswsock" ]
+  
+  # Compiler flags
+  cflags = [
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+  ]
+  
+  if (is_msvc) {
+    cflags += [
+      "/std:c++20",
+      "/O2",
+    ]
+  }
+}

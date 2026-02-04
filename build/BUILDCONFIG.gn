@@ -1,0 +1,9 @@
+# GN build configuration
+
+is_win = current_os == "win"
+is_msvc = is_win && current_toolchain == "//build/toolchain/win:msvc"
+is_mac = host_os == "mac" && current_os == "mac" && target_os == "mac"
+
+
+set_default_toolchain("//build/toolchain:default")
+
