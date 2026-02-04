@@ -10,7 +10,7 @@ executable("server") {
   ]
   
   include_dirs = [
-    "//include",
+    "//thirdpart/include",
   ]
   
   libs = [ "ws2_32", "mswsock" ]
