@@ -1,4 +1,5 @@
-#include "crow.h"
+#include <crow.h>
+
 #include "handlers/http_handler.h"
 #include "handlers/long_poll_handler.h"
 #include "handlers/websocket_handler.h"
@@ -28,10 +29,6 @@ int main() {
     std::signal(SIGINT, signalHandler);
     std::signal(SIGTERM, signalHandler);
 
-    std::cout << "========================================" << std::endl;
-    std::cout << "  HTTP/WebSocket Demo Server Starting..." << std::endl;
-    std::cout << "========================================" << std::endl;
-
     // Create Crow application
     auto app = std::make_unique<crow::SimpleApp>();
     g_app = app.get();
@@ -55,11 +52,12 @@ int main() {
 
     // Print server information
     std::cout << "\n[Server] Available endpoints:" << std::endl;
-    std::cout << "  - HTTP GET        : http://" << bind_address << ":" << port << "/" << std::endl;
+    std::cout << "  - Home Page       : http://" << bind_address << ":" << port << "/" << std::endl;
+    std::cout << "  - Short Link      : http://" << bind_address << ":" << port << "/short-link" << std::endl;
+    std::cout << "  - Long Link       : http://" << bind_address << ":" << port << "/long-link" << std::endl;
     std::cout << "  - Long Polling    : http://" << bind_address << ":" << port << "/long-poll" << std::endl;
-    std::cout << "  - Long Polling    : http://" << bind_address << ":" << port << "/short-link" << std::endl;
-    std::cout << "  - Long Polling    : http://" << bind_address << ":" << port << "/long-link" << std::endl;
     std::cout << "  - WebSocket       : ws://" << bind_address << ":" << port << "/ws" << std::endl;
+    std::cout << "  - HTTP/SSE        : http://" << bind_address << ":" << port << "/sse" << std::endl;
     std::cout << "Press Ctrl+C to stop the server\n" << std::endl;
 
     // Run the server (blocking call)

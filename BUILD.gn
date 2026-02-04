@@ -3,24 +3,51 @@
 # Define the server executable
 executable("server") {
   sources = [
-    "src/main.cpp",
-    "src/handlers/http_handler.cpp",
-    "src/handlers/long_poll_handler.cpp",
-    "src/handlers/websocket_handler.cpp",
+    "src/server/main.cpp",
+    "src/server/handlers/http_handler.cpp",
+    "src/server/handlers/long_poll_handler.cpp",
+    "src/server/handlers/websocket_handler.cpp",
   ]
   
   include_dirs = [
-    "//thirdpart/include",
+    "//thirdpart/include"
   ]
   
-  libs = [ "ws2_32", "mswsock" ]
+  libs = [ "ws2_32", "mswsock"]
   
   # Compiler flags for MINGW64/GCC
   cflags = [
     "-std=c++20",
     "-Wall",
-    "-Wextra",
-    "-pthread",
+    "-Wextra"
+  ]
+  
+  # Additional flags for MSVC if needed
+  if (is_msvc) {
+    cflags += [
+      "/std:c++20",
+      "/O2",
+    ]
+  }
+}
+
+# Define the sse_server executable
+executable("sse_server") {
+  sources = [
+    "src/sse_server/main.cpp",
+  ]
+  
+  include_dirs = [
+    "//thirdpart/include"
+  ]
+  
+  libs = [ "ws2_32"]
+
+  # Compiler flags for MINGW64/GCC
+  cflags = [
+    "-std=c++20",
+    "-Wall",
+    "-Wextra"
   ]
   
   # Additional flags for MSVC if needed

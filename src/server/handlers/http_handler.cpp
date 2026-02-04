@@ -15,7 +15,7 @@ crow::response HttpHandler::handleShowLink() {
 
 void HttpHandler::registerRoutes(crow::SimpleApp& app) {
     CROW_ROUTE(app, "/")
-    ([this]() {
+    ([]() {
         crow::response res;
         res.redirect("/long-link");
         return res;

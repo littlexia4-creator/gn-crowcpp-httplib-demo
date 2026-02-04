@@ -1,1 +1,1 @@
-sh build.sh && ./out/server.exe
+sh build.sh && ./out/sse_server.exe
