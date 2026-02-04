@@ -17,7 +17,8 @@ public:
      * @brief Handle GET / requests
      * @return JSON response with timestamp and counter
      */
-    crow::response handleGet();
+    crow::response handlelongLink();
+    crow::response handleShowLink();
 
     /**
      * @brief Register HTTP routes with the Crow application

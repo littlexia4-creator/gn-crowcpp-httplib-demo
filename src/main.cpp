@@ -57,6 +57,8 @@ int main() {
     std::cout << "\n[Server] Available endpoints:" << std::endl;
     std::cout << "  - HTTP GET        : http://" << bind_address << ":" << port << "/" << std::endl;
     std::cout << "  - Long Polling    : http://" << bind_address << ":" << port << "/long-poll" << std::endl;
+    std::cout << "  - Long Polling    : http://" << bind_address << ":" << port << "/short-link" << std::endl;
+    std::cout << "  - Long Polling    : http://" << bind_address << ":" << port << "/long-link" << std::endl;
     std::cout << "  - WebSocket       : ws://" << bind_address << ":" << port << "/ws" << std::endl;
     std::cout << "Press Ctrl+C to stop the server\n" << std::endl;
 
