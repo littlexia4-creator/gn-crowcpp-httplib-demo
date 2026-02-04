@@ -1,24 +1,30 @@
-# GN build configuration for MCP Server
+# GN build configuration for HTTP/WebSocket Demo Server
 
 # Define the server executable
 executable("server") {
   sources = [
     "src/main.cpp",
+    "src/handlers/http_handler.cpp",
+    "src/handlers/long_poll_handler.cpp",
+    "src/handlers/websocket_handler.cpp",
+    "src/handlers/sse_handler.cpp",
   ]
   
   include_dirs = [
     "//include",
   ]
   
- libs = [ "ws2_32", "mswsock" ]
+  libs = [ "ws2_32", "mswsock" ]
   
-  # Compiler flags
+  # Compiler flags for MINGW64/GCC
   cflags = [
     "-std=c++20",
     "-Wall",
     "-Wextra",
+    "-pthread",
   ]
   
+  # Additional flags for MSVC if needed
   if (is_msvc) {
     cflags += [
       "/std:c++20",
