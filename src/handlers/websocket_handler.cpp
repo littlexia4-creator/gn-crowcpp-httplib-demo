@@ -5,20 +5,10 @@
 namespace handlers {
 
 WebSocketHandler::WebSocketHandler() 
-    : running_(false), heartbeat_counter_(0) {
+    : heartbeat_counter_(0) {
 }
 
 WebSocketHandler::~WebSocketHandler() {
-    stop();
-}
-
-void WebSocketHandler::stop() {
-    if (running_) {
-        running_ = false;
-        if (heartbeat_thread_.joinable()) {
-            heartbeat_thread_.join();
-        }
-    }
 }
 
 void WebSocketHandler::onOpen(crow::websocket::connection& conn) {
@@ -54,42 +44,6 @@ void WebSocketHandler::onClose(crow::websocket::connection& conn,
               << ", Total connections: " << connections_.size() << std::endl;
 }
 
-void WebSocketHandler::heartbeatThread() {
-    while (running_) {
-        std::this_thread::sleep_for(std::chrono::seconds(5));
-        
-        if (!running_) break;
-        
-        // Send heartbeat to all connected clients
-        std::lock_guard<std::mutex> lock(connections_mutex_);
-        
-        if (connections_.empty()) {
-            continue;
-        }
-        
-        uint64_t count = heartbeat_counter_.fetch_add(1, std::memory_order_relaxed);
-        std::ostringstream oss;
-        oss << "Heartbeat #" << count << " - Server time: " 
-            << std::chrono::duration_cast<std::chrono::milliseconds>(
-                std::chrono::system_clock::now().time_since_epoch()
-            ).count();
-        
-        std::string heartbeat_msg = oss.str();
-        
-        for (auto* conn : connections_) {
-            try {
-                conn->send_text(heartbeat_msg);
-            } catch (const std::exception& e) {
-                std::cerr << "[WebSocket] Error sending heartbeat: " 
-                          << e.what() << std::endl;
-            }
-        }
-        
-        std::cout << "[WebSocket] Heartbeat sent to " << connections_.size() 
-                  << " connection(s)" << std::endl;
-    }
-}
-
 void WebSocketHandler::registerRoutes(crow::SimpleApp& app) {
     CROW_ROUTE(app, "/ws")
     .websocket(&app)
@@ -106,10 +60,6 @@ void WebSocketHandler::registerRoutes(crow::SimpleApp& app) {
                     uint16_t code) {
         this->onClose(conn, reason, code);
     });
-    
-    // Start heartbeat thread
-    running_ = true;
-    heartbeat_thread_ = std::thread(&WebSocketHandler::heartbeatThread, this);
 }
 
 } // namespace handlers

@@ -7,7 +7,6 @@ executable("server") {
     "src/handlers/http_handler.cpp",
     "src/handlers/long_poll_handler.cpp",
     "src/handlers/websocket_handler.cpp",
-    "src/handlers/sse_handler.cpp",
   ]
   
   include_dirs = [

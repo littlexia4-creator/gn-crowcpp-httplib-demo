@@ -16,7 +16,6 @@ namespace handlers {
  * Implements WebSocket communication with:
  * - Connection logging
  * - Message echoing with prefix
- * - Periodic heartbeat messages every 5 seconds
  */
 class WebSocketHandler {
 public:
@@ -28,11 +27,6 @@ public:
      * @param app Reference to the Crow application
      */
     void registerRoutes(crow::SimpleApp& app);
-
-    /**
-     * @brief Stop the heartbeat thread
-     */
-    void stop();
 
 private:
     /**
@@ -69,8 +63,6 @@ private:
 
     std::set<crow::websocket::connection*> connections_;
     std::mutex connections_mutex_;
-    std::atomic<bool> running_;
-    std::thread heartbeat_thread_;
     std::atomic<uint64_t> heartbeat_counter_;
 };
 
